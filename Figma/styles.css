@@ -359,10 +359,10 @@ footer {
 
 .card__icon {
   position: absolute;
-  top: -24px;
-  left: -12px;
-  width: 76px;
-  height: auto;
+  top: 40px;
+  left: 40px;
+  width: 48px;
+  height: 48px;
   opacity: 0.8;
   pointer-events: none;
 }
