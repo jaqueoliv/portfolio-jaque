@@ -333,21 +333,25 @@ footer {
 .cards__grid {
   position: relative;
   z-index: 2;
-  max-width: 1120px;
+  max-width: 1440px; /* 1120px de grade (3×352 + 2 gaps de 32px) + 320px de padding */
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 352px)); /* no máx. 352px por card (Figma) */
   gap: 17px 32px;
   padding: 0 160px;
+  justify-content: center; /* centraliza a grade quando a tela é maior que 1440px */
 }
 
 .card {
   position: relative;
+  width: 100%;
+  max-width: 352px; /* largura exata do Figma — nunca estica além */
+  min-height: 297px; /* altura do Figma; em telas menores o texto pode esticar a altura */
+  margin: 0 auto; /* centraliza o card na coluna quando ela for mais larga que 352px */
   background: var(--card-bg);
   border: 1px solid var(--line);
   border-radius: 24px;
-  padding: 40px;
-  min-height: 297px;
+  padding: 40px; /* respiro interno do Figma, mantido em qualquer tamanho */
   box-shadow: 0 4px 20px -2px rgba(80, 70, 60, 0.02);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -904,11 +908,6 @@ footer {
     line-height: 58px;
   }
 
-  .cards__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px 40px;
-  }
-
   .approach__text {
     left: 48px;
     right: 48px;
@@ -933,6 +932,16 @@ footer {
 
   .steps {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Cards: mantém 3 colunas (igual ao Figma) em desktop; vai p/ 2 colunas em tablet.
+   O max-width: 352px + margin: 0 auto do .card garante que o card nunca fique
+   maior que o Figma e que o espaçamento interno (padding 40px) se mantenha. */
+@media (max-width: 1024px) {
+  .cards__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
   }
 }
 
@@ -986,7 +995,7 @@ footer {
   }
 
   .cards__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 352px); /* coluna única, no máximo 352px (Figma) */
     padding: 0 32px;
   }
 
